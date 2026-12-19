@@ -1,84 +1,36 @@
-import streamlit as st
-import edge_tts
 import asyncio
-import tempfile
+import edge_tts
+import streamlit as st
+from tts_core import MAX_TEXT, VOICES, collect_audio, validate
 
-# -------------------------------------------
-# Kira29.1 - Multilingual Neural TTS System
-# Author: Hasnain Chavhan
-# -------------------------------------------
+st.set_page_config(page_title="Kira | Multilingual TTS", layout="centered")
+st.title("Kira · Multilingual Text-to-Speech")
+st.caption("Generate and download neural MP3 speech in Marathi, Hindi, Bengali and Tamil.")
+st.info("Text is sent to the external speech provider when you select Generate. Do not enter sensitive information.")
+text = st.text_area("Enter text", max_chars=MAX_TEXT, height=180)
+language = st.selectbox("Language", list(VOICES))
+voice_type = st.radio("Voice", ["Male", "Female"], horizontal=True)
 
-st.set_page_config(page_title="Kira29.1 - TTS", layout="centered")
-st.title("🔊 Kira29.1 - Text-to-Speech Generator")
+async def generate_audio(value: str, voice: str) -> bytes:
+    async with asyncio.timeout(40):
+        return await collect_audio(edge_tts.Communicate(value, voice).stream())
 
-# Text input field
-text = st.text_area("Enter Text:", height=150)
-
-# Supported languages + neural voices
-language_voice_map = {  
-    'Marathi (mr)': {
-        'male': 'mr-IN-ManoharNeural',
-        'female': 'mr-IN-AarohiNeural'
-    },
-    'Hindi (hi)': {
-        'male': 'hi-IN-MadhurNeural',
-        'female': 'hi-IN-SwaraNeural'
-    },
-    'Bengali (bn)': {
-        'male': 'bn-IN-PrabirNeural',
-        'female': 'bn-IN-TanishaaNeural'
-    },
-    'Tamil (ta)': {
-        'male': 'ta-IN-ValluvarNeural',
-        'female': 'ta-IN-PallaviNeural'
-    }
-}
-
-# UI Select Fields
-language = st.selectbox("Select Language", list(language_voice_map.keys()))
-voice_type = st.selectbox("Select Voice", ['male', 'female'])
-
-# Resolve selected voice ID
-voice_id = language_voice_map[language][voice_type]
-
-
-# ------------- TTS ENGINE -------------
-async def generate_tts_file(text: str, voice: str) -> str:
-    """Generate MP3 file from text using Edge-TTS and return file path."""
-    tmp_file = tempfile.NamedTemporaryFile(delete=False, suffix=".mp3")
-    tmp_path = tmp_file.name
-    tmp_file.close()
-
+if st.button("Generate audio", type="primary"):
+    st.session_state.pop("audio", None)
     try:
-        communicate = edge_tts.Communicate(text, voice)
-        await communicate.save(tmp_path)
-        return tmp_path
-    except Exception as e:
-        raise RuntimeError(f"Error generating TTS: {e}")
+        value, voice = validate(text, language, voice_type)
+        with st.spinner("Generating speech…"):
+            st.session_state.audio = asyncio.run(generate_audio(value, voice))
+    except ValueError as exc:
+        st.warning(str(exc))
+    except (TimeoutError, RuntimeError):
+        st.error("Speech generation did not complete. Please try again later.")
+    except Exception:
+        st.error("The speech service is unavailable. Please try again later.")
 
-
-# ------------- STREAMLIT LOGIC -------------
-if st.button("🎧 Generate Audio"):
-    if not text.strip():
-        st.warning("⚠️ Please enter some text.")
-    else:
-        try:
-            audio_path = asyncio.run(generate_tts_file(text, voice_id))
-
-            st.success("✔ Audio generated successfully!")
-
-            # Play audio
-            with open(audio_path, "rb") as audio:
-                audio_bytes = audio.read()
-                st.audio(audio_bytes, format="audio/mp3")
-
-                # Download button
-                st.download_button(
-                    label="⬇ Download Audio",
-                    data=audio_bytes,
-                    file_name="kira_tts_output.mp3",
-                    mime="audio/mp3"
-                )
-
-        except Exception as err:
-            st.error(f"❌ Something went wrong: {err}")
+if "audio" in st.session_state:
+    st.audio(st.session_state.audio, format="audio/mp3")
+    st.download_button("Download MP3", st.session_state.audio, "kira-speech.mp3", mime="audio/mpeg")
+    if st.button("Clear generated audio"):
+        st.session_state.pop("audio", None)
+        st.rerun()
