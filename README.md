@@ -60,3 +60,7 @@ Text is sent to the external speech service only when generation is requested. D
 ## Maintainer
 
 [Hasnain Chavhan](https://github.com/HasnainChavhan)
+
+### Render deployment
+
+The checked-in `render.yaml` defines a free Docker web service with a Streamlit health endpoint and deployment after successful checks. Connect this repository in your Render workspace using New → Blueprint. The service is not considered live until its generated URL and application workflow are verified. Free services may incur cold starts; review the provider's current limits before scaling.
