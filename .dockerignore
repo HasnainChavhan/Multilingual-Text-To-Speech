@@ -2,3 +2,7 @@
 !requirements.txt
 !kira_update.py
 !tts_core.py
+
+!.streamlit/
+!.streamlit/config.toml
+.streamlit/secrets.toml
