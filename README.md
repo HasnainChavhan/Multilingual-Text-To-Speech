@@ -1,4 +1,8 @@
-# Kira29 — Multilingual neural text-to-speech
+# Kira Speech Studio — Multilingual Neural Speech
+
+**Portfolio scope:** Verified hosted Python speech synthesis workspace; uses an external speech provider.
+
+[Deployment and verification map](https://github.com/HasnainChavhan/HasnainChavhan.github.io/blob/main/docs/DEPLOYMENT_STATUS.md)
 
 [Open the verified hosted workspace](https://kira-multilingual-tts.onrender.com/). Free hosting may have cold starts; use non-sensitive sample data only.
 
