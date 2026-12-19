@@ -1,5 +1,7 @@
 # Kira29 — Multilingual neural text-to-speech
 
+[Open the verified hosted workspace](https://kira-multilingual-tts.onrender.com/). Free hosting may have cold starts; use non-sensitive sample data only.
+
 Convert Marathi, Hindi, Bengali, or Tamil text to downloadable MP3 speech using Streamlit and Edge TTS.
 
 **Try a no-key browser alternative:** [TTS concept demo](https://hasnainchavhan.github.io/lab.html#tts). This uses browser/OS speech synthesis, **not** the original Edge TTS provider.
