@@ -4,6 +4,8 @@ Convert Marathi, Hindi, Bengali, or Tamil text to downloadable MP3 speech using 
 
 **Try a no-key browser alternative:** [TTS concept demo](https://hasnainchavhan.github.io/lab.html#tts). This uses browser/OS speech synthesis, **not** the original Edge TTS provider.
 
+**[Live Python speech workspace](https://kira-multilingual-tts.onrender.com/)** · verified neural MP3 generation on Render. Free instance; allow for cold starts.
+
 ## Features
 
 - Four Indian languages, with two configured voices in each
@@ -51,7 +53,7 @@ docker build -t kira-tts .
 docker run --rm -p 8501:8501 kira-tts
 ```
 
-Or configure the Streamlit hosting entry point as `kira_update.py`. A hosted endpoint requires external network access to the speech provider. No verified Python deployment URL is claimed.
+Or configure the Streamlit hosting entry point as `kira_update.py`. A hosted endpoint requires external network access to the speech provider. The application was deployed and its Marathi MP3 generation was verified through the hosted interface.
 
 ## Security and limitations
 
@@ -60,7 +62,3 @@ Text is sent to the external speech service only when generation is requested. D
 ## Maintainer
 
 [Hasnain Chavhan](https://github.com/HasnainChavhan)
-
-### Render deployment
-
-The checked-in `render.yaml` defines a free Docker web service with a Streamlit health endpoint and deployment after successful checks. Connect this repository in your Render workspace using New → Blueprint. The service is not considered live until its generated URL and application workflow are verified. Free services may incur cold starts; review the provider's current limits before scaling.
