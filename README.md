@@ -1,6 +1,8 @@
 # Kira Speech Studio — Multilingual Neural Speech
 
-**Portfolio scope:** Verified hosted Python speech synthesis workspace; uses an external speech provider.
+A Streamlit speech synthesis workspace for Marathi, Hindi, Bengali and Tamil, with language and voice selection, bounded text inputs, audio playback and MP3 export.
+
+**Current status:** Verified hosted Python speech synthesis workspace; uses an external speech provider.
 
 [Deployment and verification map](https://github.com/HasnainChavhan/HasnainChavhan.github.io/blob/main/docs/DEPLOYMENT_STATUS.md)
 
