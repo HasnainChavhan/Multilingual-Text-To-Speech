@@ -70,4 +70,4 @@ with right:
             st.write("Your generated audio will appear here with playback and MP3 download controls.")
             st.caption("Choose a language, enter text or try a sample phrase, then generate.")
 st.divider()
-st.markdown("[Source repository](https://github.com/HasnainChavhan/Multilingual-Text-To-Speech) · [Engineering portfolio](https://hasnainchavhan.github.io/)")
+st.markdown("[Source repository](https://github.com/HasnainChavhan/kira-speech-studio) · [Engineering portfolio](https://hasnainchavhan.github.io/)")
