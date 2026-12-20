@@ -36,8 +36,8 @@ flowchart LR
 Python 3.11+ is required for the async deadline.
 
 ```bash
-git clone https://github.com/HasnainChavhan/Multilingual-Text-To-Speech.git
-cd Multilingual-Text-To-Speech
+git clone https://github.com/HasnainChavhan/kira-speech-studio.git
+cd kira-speech-studio
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
